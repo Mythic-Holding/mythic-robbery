@@ -30,6 +30,7 @@ function RetrieveComponents()
 	Vehicles = exports["mythic-base"]:FetchComponent("Vehicles")
 	Vendor = exports["mythic-base"]:FetchComponent("Vendor")
 	CCTV = exports["mythic-base"]:FetchComponent("CCTV")
+	Version = exports["mythic-base"]:FetchComponent("Version")
 end
 
 local _sellerLocs = {
@@ -141,6 +142,7 @@ AddEventHandler("Core:Shared:Ready", function()
 		"Vehicles",
 		"Vendor",
 		"CCTV",
+		"Version",
 	}, function(error)
 		if #error > 0 then
 			return
@@ -186,6 +188,8 @@ AddEventHandler("Core:Shared:Ready", function()
 		}, _toolsForSale, "dollar-sign", "View Offers", 1)
 
 		Crypto.Coin:Create("HEIST", "HEIST", 100, false, false)
+
+		Version:Check('Mythic-Framework/Mythic-VersionCheckers', GetCurrentResourceName())
 
 		Middleware:Add("Characters:Spawning", function(source)
 			TriggerClientEvent("Robbery:Client:State:Init", source, _bankStates)
