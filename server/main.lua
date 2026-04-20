@@ -325,7 +325,7 @@ RegisterNetEvent("Robbery:Server:Idiot", function(id)
 			Logger:Info(
 				"Exploit",
 				string.format(
-					"%s %s (%s) Exploited Into A Kill Zone (%s) That Was Still Active, They're Now Dead As Fuck",
+					"%s %s (%s) Exploited Into A Kill Zone (%s) That Was Still Active, They're now.",
 					char:GetData("First"),
 					char:GetData("Last"),
 					char:GetData("SID"),

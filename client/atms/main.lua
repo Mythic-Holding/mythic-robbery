@@ -61,7 +61,7 @@ AddEventHandler("Robbery:Client:ATM:UseTerminal", function()
                                 label = 'Root',
                                 icon = 'terminal',
                             }, {
-                                accept = "dicks",
+                                accept = "bobby",
                             }, nil)
 
                             StartATMRobbery(locationId, true)
@@ -113,7 +113,7 @@ function StartATMRobbery(locationId, firstLocation)
 
     if not firstLocation then
         Phone.Notification:AddWithId("ATMRobbery", "Well Done - Next!", "Access an ATM in the new highlighted area", GetCloudTimeAsInt() * 1000, -1, _phoneApp, {
-            accept = "dicks",
+            accept = "bobby",
         }, nil)
     end
 end
